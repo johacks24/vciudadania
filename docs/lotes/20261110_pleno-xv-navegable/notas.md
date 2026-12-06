@@ -430,6 +430,37 @@ recorrido 4 queda inaccesible sin conocer la URL.
   verificada: HTTP 200, `index.html` byte a byte idéntico al commit y orden
   nota < descarga < lista comprobado en el HTML servido.
 
+## 06/12/2026 · Corrección de producción (post-cierre): títulos autoexplicativos
+
+Dirección del humano al usar la producción: **al entrar en la portada no se sabe de
+qué va cada votación hasta pinchar**; los títulos son del tipo «Enmiendas del
+Senado.», «Toma en consideración de Proposiciones de Ley.». El título actual debía
+pasar a subtítulo y el asunto a título.
+
+- **Evidencia medida antes de tocar nada** (regla: catalogar lo observado primero):
+  el título oficial es el TIPO de sesión, no el asunto — 623 «Mociones consecuencia
+  de interpelaciones urgentes.», 508 «Dictámenes de Comisiones sobre iniciativas
+  legislativas.», 314 «Proposiciones no de Ley.», 249 «Enmiendas del Senado.», 113
+  «Toma en consideración…». El asunto está en `textoExpediente`, con cobertura
+  **2.175 de 2.175** (mediana 180 caracteres, p90 390, máx 883, ninguno vacío) y ya
+  estaba en SQLite, en `indice.json` (como `expediente`), en la ficha (`pregunta`) y
+  en el buscador desde C.2. Cambio de **presentación pura**: ningún dato nuevo.
+- **Cambio:** la lista muestra el expediente como `<span class="titulo">` y el título
+  oficial como `<span class="subtitulo">` (13 px, gris), tanto en los 50 estáticos
+  como en el scroll infinito; la ficha hace lo mismo (h1 = expediente, subtítulo =
+  título oficial) y el `<title>` de la pestaña pasa al expediente; se retira la regla
+  `.pregunta` (su contenido es ahora el h1, sin duplicar). Texto oficial entero, sin
+  recortar. Sin cambios en SQLite, índice, dataset, temas ni validación.
+- **Regresión protegida:** test nuevo de la portada con el **elemento completo**
+  (expediente y título oficial, lección 4x4 nº 6) en el HTML estático y en el render
+  JS; test de la ficha con h1, subtítulo y `<title>` completos; escapado ampliado al
+  expediente. Suite **45/45** sin red.
+- **Determinismo re-verificado:** tras `make web` solo cambian `web/index.html` y las
+  2.175 fichas; `indice.json` y el dataset (`votaciones.json`/`.csv`) **byte a byte
+  idénticos** (`shasum -c`).
+- **Puerta de publicación:** `make validar` → 2.175 votaciones (2.173 nominales ==
+  totales oficiales, 2 suplicatorios), 0 descuadres, 0 duplicadas.
+
 
 
 

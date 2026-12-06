@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import html
+
 from congreso.exportar_portada import (
     N_ESTATICOS,
     generar_indice,
@@ -43,7 +45,8 @@ def _sinteticos(n: int) -> list[dict]:
     return [
         {
             "id": f"Leg1-{i:03d}", "sesion": 1, "numero": i, "fecha": "1/1/2026",
-            "titulo": f"Votación número {i}", "si": i, "no": 0, "abst": 0, "novota": 0,
+            "titulo": f"Votación número {i}", "expediente": f"Expediente número {i}",
+            "si": i, "no": 0, "abst": 0, "novota": 0,
             "sin_individual": False, "ficha": f"votacion/Leg1-{i:03d}.html",
         }
         for i in range(1, n + 1)
@@ -93,11 +96,13 @@ def test_portada_solo_pinta_los_primeros_n_estaticos(tmp_path):
 def test_portada_escapa_el_html_de_la_fuente(tmp_path):
     vots = _sinteticos(1)
     vots[0]["titulo"] = '<script>x</script> & "comillas"'
+    vots[0]["expediente"] = '<script>y</script> & "otras"'
     destino = generar_portada(vots, tmp_path / "portada.html", "XV")
     pagina = destino.read_text(encoding="utf-8")
-    assert "<script>x" not in pagina
+    assert "<script>x" not in pagina and "<script>y" not in pagina
     assert "&lt;script&gt;x&lt;/script&gt;" in pagina
-    assert "&quot;comillas&quot;" in pagina
+    assert "&lt;script&gt;y&lt;/script&gt;" in pagina
+    assert "&quot;comillas&quot;" in pagina and "&quot;otras&quot;" in pagina
 
 
 def test_portada_tiene_busqueda_y_filtro_de_resultado(tmp_path):
@@ -136,5 +141,24 @@ def test_la_busqueda_cubre_titulo_y_expediente(tmp_path):
     assert all("expediente" in v for v in j["votaciones"])
     pagina = generar_portada(vots, tmp_path / "portada.html", "XV").read_text(encoding="utf-8")
     assert "v.titulo + ' ' + v.expediente" in pagina  # el cliente busca en ambos
-    # y la lista sigue mostrando solo el título (compacta)
+    # y la lista muestra ambos: expediente como título, título oficial como subtítulo
     assert pagina.count('<span class="titulo">') == len(vots)
+    assert pagina.count('<span class="subtitulo">') == len(vots)
+
+
+def test_lista_con_expediente_de_titulo_y_titulo_oficial_de_subtitulo(tmp_path):
+    """Corrección de producción: el título oficial es el tipo de sesión, no el asunto.
+
+    La lista enseña el texto del expediente (de qué va la votación) y debajo el título
+    oficial; se comprueba el elemento completo, no subcadenas (lección 4x4 nº 6).
+    """
+    vots = votaciones_recientes(_base_con_dos(tmp_path), "XV")
+    pagina = generar_portada(vots, tmp_path / "portada.html", "XV").read_text(encoding="utf-8")
+    info = _registro()["informacion"]
+    assert (
+        f'<span class="titulo">{html.escape(info["textoExpediente"])}</span>'
+        f'<span class="subtitulo">{html.escape(info["titulo"])}</span>'
+    ) in pagina
+    # el scroll infinito pinta lo mismo: expediente arriba, título oficial debajo
+    assert "clase === 'titulo' ? v.expediente" in pagina
+    assert "clase === 'subtitulo' ? v.titulo" in pagina

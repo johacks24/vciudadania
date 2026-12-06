@@ -13,8 +13,11 @@ Búsqueda y filtro (C.2), todo en cliente sobre el índice ya cargado:
 - por palabra, sobre el título Y el texto del expediente (medido el 23/11: «alquiler»
   no aparece en ningún título de la XV pero sí en 14 expedientes — la palabra oficial
   es «arrendamiento» —; «vivienda», en 71), normalizando acentos y mayúsculas
-  («convalidacion» encuentra «Convalidación»), con antirrebote de 150 ms; el
-  expediente es solo buscable: la lista siempre muestra el título;
+  («convalidacion» encuentra «Convalidación»), con antirrebote de 150 ms;
+- la lista muestra el expediente como título y el título oficial como subtítulo
+  (corrección de producción del 6/12: el título oficial es el TIPO de sesión —
+  «Enmiendas del Senado.», «Mociones consecuencia de interpelaciones urgentes.» — y
+  no dice de qué va la votación; el expediente sí, y está en las 2.175 de la XV);
 - por resultado, con las categorías honestas de la ficha del lote 00 («Más Sí que
   No» / «Más No que Sí» / «Empate»), calculadas EN VIVO a partir de los recuentos:
   el índice no guarda ningún veredicto, porque «más Sí que No» no es «aprobada»
@@ -58,8 +61,9 @@ h1{font-size:22px;margin:0 0 4px}
 #lista li{border-bottom:1px solid #f0f0f0}
 #lista a{display:block;padding:12px 2px;text-decoration:none;color:#111}
 #lista .fecha{display:block;font-size:12px;color:#555}
-#lista .titulo{display:block;font-size:15px;line-height:1.45;margin:2px 0}
-#lista .recuento{display:block;font-size:13px;color:#555}
+#lista .titulo{display:block;font-size:16px;line-height:1.45;margin:2px 0}
+#lista .subtitulo{display:block;font-size:13px;color:#555;line-height:1.4}
+#lista .recuento{display:block;font-size:13px;color:#555;margin-top:2px}
 #centinela{padding:28px 0;color:#555;font-size:13px;text-align:center}
 .descarga{margin:12px 0 20px;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
 .descarga h2{font-size:16px;margin:0 0 8px;color:#555;font-weight:600}
@@ -161,11 +165,12 @@ enlace a su registro oficial</li>
   function pinta(v) {{
     var li = document.createElement('li'), a = document.createElement('a');
     a.href = v.ficha;
-    ['fecha', 'titulo', 'recuento'].forEach(function (clase) {{
+    ['fecha', 'titulo', 'subtitulo', 'recuento'].forEach(function (clase) {{
       var s = document.createElement('span');
       s.className = clase;
       s.textContent = clase === 'fecha' ? v.fecha
-        : clase === 'titulo' ? v.titulo
+        : clase === 'titulo' ? v.expediente
+        : clase === 'subtitulo' ? v.titulo
         : v.si + ' Sí · ' + v.no + ' No · ' + v.abst + ' Abst.' +
           (v.sin_individual ? ' · votación no nominal (solo totales)' : '');
       a.appendChild(s);
@@ -289,6 +294,7 @@ def generar_indice(vots: list[dict], destino: Path, legislatura: str) -> Path:
 
 
 def _item(v: dict) -> str:
+    expediente = html.escape(v["expediente"])
     titulo = html.escape(v["titulo"])
     recuento = f'{v["si"]} Sí · {v["no"]} No · {v["abst"]} Abst.'
     if v["sin_individual"]:
@@ -296,7 +302,8 @@ def _item(v: dict) -> str:
     return (
         f'<li><a href="{html.escape(v["ficha"])}">'
         f'<span class="fecha">{html.escape(v["fecha"])}</span>'
-        f'<span class="titulo">{titulo}</span>'
+        f'<span class="titulo">{expediente}</span>'
+        f'<span class="subtitulo">{titulo}</span>'
         f'<span class="recuento">{recuento}</span>'
         "</a></li>"
     )

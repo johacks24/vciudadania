@@ -19,6 +19,11 @@ operativas de docs/diseno.md:
 
 Como en el lote 00, los recuentos no se traducen a veredictos: «Más Sí que No» no
 es «aprobada» cuando la mayoría exigida es cualificada.
+
+Jerarquía del encabezado (corrección de producción del 6/12): el texto del expediente
+es el h1 — es lo que dice de qué va la votación — y el título oficial (el TIPO de
+sesión: «Enmiendas del Senado.», etc.) va como subtítulo. Mismo criterio que la lista
+de la portada.
 """
 
 from __future__ import annotations
@@ -60,7 +65,7 @@ h2{font-size:16px;margin:24px 0 8px;color:#555;font-weight:600}
 .lead{color:#555;margin:0 0 16px;font-size:14px}
 .temas{font-size:13px;color:#555;margin:0 0 14px}
 .temas b{color:#111;font-weight:600}
-.pregunta{margin:0 0 8px}
+.subtitulo{margin:0 0 8px;font-size:14px;color:#555}
 .nums{font-size:14px;color:#555;margin:4px 0 12px}
 .nums b{color:#111}
 svg{display:block;margin:8px 0 4px;max-width:336px}
@@ -82,17 +87,17 @@ PLANTILLA = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo} — vCiudadania</title>
+<title>{expediente} — vCiudadania</title>
 <style>{css}</style>
 </head>
 <body>
 <main>
 <p class="volver"><a href="../">← Todas las votaciones</a></p>
-<h1>{titulo}</h1>
+<h1>{expediente}</h1>
+<p class="subtitulo">{titulo}</p>
 <p class="lead">Sesión {sesion} del Pleno · {fecha} · votación nº {numero} · Legislatura {legislatura}
 · recuento validado contra los totales oficiales</p>
 {temas}
-<p class="pregunta">{pregunta}</p>
 <h2>Recuento</h2>
 <p class="nums"><b>{si}</b> Sí · <b>{no}</b> No · <b>{abst}</b> Abstención · <b>{novota}</b> No vota ·
 {presentes} presentes — {sentencia} El acuerdo oficial es el del Diario de Sesiones.</p>
@@ -206,7 +211,7 @@ def generar_ficha(fila, votos: list[dict], temas: list[str], destino: Path, legi
     """Escribe la ficha de una votación (fila de la tabla `votaciones` + sus votos)."""
     destino.parent.mkdir(parents=True, exist_ok=True)
     titulo = html.escape(fila["titulo"])
-    pregunta = html.escape(fila["texto_expediente"])
+    expediente = html.escape(fila["texto_expediente"])
     sin_individual = bool(fila["sin_voto_individual"])
     si, no = fila["afavor"], fila["en_contra"]
     if sin_individual:
@@ -236,7 +241,7 @@ def generar_ficha(fila, votos: list[dict], temas: list[str], destino: Path, legi
             numero=fila["numero"],
             legislatura=legislatura,
             temas=temas_linea,
-            pregunta=pregunta,
+            expediente=expediente,
             si=si, no=no, abst=fila["abstenciones"], novota=fila["no_votan"],
             presentes=fila["presentes"],
             sentencia=_sentencia(si, no),

@@ -5,6 +5,7 @@ ruta real (raw/LegXV/Sesion202/…/VOT_20260930153609.json) para que la fuente_u
 sea la oficial, y el suplicatorio de la 89 sin voto individual.
 """
 
+import html
 import json
 import re
 from pathlib import Path
@@ -47,6 +48,11 @@ def test_ficha_nominal_con_waffle_y_tabla(tmp_path):
     assert ">Sí 34<" in pagina and ">No 312<" in pagina  # cabeceras con el recuento oficial
     assert "Más No que Sí." in pagina  # honesto: no dice «Rechazada»
     assert "Sesión 202" in pagina and "votación nº 10" in pagina
+    # encabezado: el expediente es el h1 (qué se vota) y el título oficial, el subtítulo
+    info = json.loads((FIX / "votacion010.json").read_text(encoding="utf-8"))["informacion"]
+    assert f'<h1>{html.escape(info["textoExpediente"])}</h1>' in pagina
+    assert f'<p class="subtitulo">{html.escape(info["titulo"])}</p>' in pagina
+    assert f'<title>{html.escape(info["textoExpediente"])} — vCiudadania</title>' in pagina
     # leyenda: chip + sigla + nombre oficial, en el orden de bloques
     assert "PP — Grupo Parlamentario Popular en el Congreso" in pagina
     assert "PSOE — Grupo Parlamentario Socialista" in pagina
