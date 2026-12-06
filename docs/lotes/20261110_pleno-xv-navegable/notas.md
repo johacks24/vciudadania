@@ -460,6 +460,14 @@ pasar a subtítulo y el asunto a título.
   idénticos** (`shasum -c`).
 - **Puerta de publicación:** `make validar` → 2.175 votaciones (2.173 nominales ==
   totales oficiales, 2 suplicatorios), 0 descuadres, 0 duplicadas.
+- **Despliegue (4x4 nº 8, otra vez):** el primer run de Pages falló solo en
+  `deploy-pages@v4` (el build subió el artefacto; check-runs: «desplegar» failure,
+  «test» success; logs no accesibles anónimamente); resuelto con un **run nuevo** vía
+  push que toca `web/**` (el README pasa a documentar la jerarquía nueva), run
+  47644482629, success — nunca re-run. Producción verificada con peticiones reales:
+  portada, índice, dataset (JSON + CSV) y fichas de sesión de 1, 2 y 3 dígitos
+  (Leg2, Leg15, Leg202) **HTTP 200 y byte a byte idénticas** al commit; el HTML
+  servido muestra el expediente como título y el tipo de sesión como subtítulo.
 
 
 
