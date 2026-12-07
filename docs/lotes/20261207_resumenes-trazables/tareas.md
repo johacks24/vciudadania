@@ -10,11 +10,19 @@ Marca `[x]` al completar. El agente trabaja de arriba abajo con `/siguiente`.
 
 ## Scope A — Análisis e informe (la materia prima de las historias)
 
-- [ ] A.1 Módulo de análisis `congreso/congreso/analisis.py` sobre la SQLite
+- [x] A.1 Módulo de análisis `congreso/congreso/analisis.py` sobre la SQLite
       validada: acuerdos por par de grupos, cohesión interna, desacuerdo por tema,
       extremos (máximo consenso / máxima división), traza completa de la
       regularización (5 votaciones) → evidencia en
       `informe-analisis-general.md` con las consultas documentadas
+      — *hecha el 07/12: 36 pares medidos (Bildu–ERC 84,7 %, la pareja que más
+      coincide, por delante de PSOE–Sumar 83,1 %; PP–Vox solo 62,5 %; PP–PSOE
+      38,8 %); los 8 grupos con acta propia votan en bloque (cohesión ≥ 0,996)
+      y el Mixto es el único dividido (20 % de unanimes); 1.163 votaciones con
+      más No que Sí y 19 empates literales (Movilidad Sostenible 175–175);
+      traza de la regularización: 5 votaciones del 09/04/2024 al 16/09/2025 con
+      el arco del PP (Sí → No → Abst. → No → Sí a restringir) y la ILP muerta
+      en comisión sin dictamen final*
 
 ## Scope B — Sistema visual e historia 1 (el análisis general)
 
