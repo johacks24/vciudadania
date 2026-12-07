@@ -16,7 +16,7 @@ sitio). La **descripción** dice qué es la apuesta (estable; se escribe al mold
 | Fundamentos y spike | Cadena completa validada (Congreso → ingesta → validación 100 % → datos → ficha pública) + decisiones de base | producción | 20261110_fundamentos-y-spike |
 | Pleno XV navegable | Toda la legislatura XV con búsqueda, fichas y voto por grupo | producción | 20261110_pleno-xv-navegable |
 | API pública v1 | Datasets estáticos (JSON + CSV) documentados, con citas y método de reutilización | consideración | — |
-| Resúmenes trazables | Resumen de cada iniciativa por frase citada (extract → redact → verify) + golden set | consideración | — |
+| Resúmenes trazables | Ensayos de datos (visual essays) con trazabilidad total: análisis primero y diseño que invita a leer, cada afirmación cita la votación y su fuente oficial | desarrollo | 20261207_resumenes-trazables |
 | Juego de coincidencias | 12–30 votaciones reales, % de acuerdo con cada grupo, compartible y sin registro | consideración | — |
 | Chat «investiga la iniciativa» | Preguntas sobre el expediente y su evolución con citas obligatorias | consideración | — |
 | Co-creación ciudadana de normas | Co-redacción de proyectos de ley (estilo Leyes Abiertas), continuidad de cada ILP en el Pleno y presión ciudadana en su consideración; el canal de retorno es la ILP (Boreal resuelve las firmas; Polis, el consenso; la trazabilidad del proyecto, la continuidad) | consideración | — |
