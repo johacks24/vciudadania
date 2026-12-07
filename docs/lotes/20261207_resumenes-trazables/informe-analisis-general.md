@@ -70,8 +70,9 @@ todos.) Lecturas para la historia:
 
 - La pareja que más coincide **no es la coalición de gobierno**: es **EH Bildu y
   ERC** (84,7 %), por delante de PSOE–Sumar (83,1 %).
-- **PP y Vox coinciden solo en el 62,5 %** de las votaciones — menos que PSOE con
-  Junts (62,2 %), un socio externo. La oposición no es un bloque compacto.
+- **PP y Vox coinciden en el 62,5 %** de las votaciones — prácticamente lo mismo
+  que PSOE con Junts (62,2 %), un socio externo que sostiene al Gobierno desde
+  fuera. La oposición no es un bloque compacto.
 - Los dos grandes, PP y PSOE, coinciden en **38,8 %**: menos de 4 de cada 10.
 
 ## 4. En qué se parecen y en qué no (`acuerdos_por_tema`, n ≥ 30)

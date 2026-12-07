@@ -15,6 +15,11 @@ make dev   # http://localhost:8000
 - `indice.json` — alimenta la búsqueda en el navegador (no hay servidor).
 - `votacion/` — una ficha por votación (2.175 en la XV), con el expediente como h1
   y el tipo de sesión como subtítulo.
+- `historias/` — ensayos de datos (lote 02): «La geografía del acuerdo» (el
+  análisis de la XV: cohesión, matriz de coincidencias, temas, extremos) y «El
+  expediente de la regularización» (la traza del proceso, votación a votación).
+  Cada número sale de la base validada y cada votación citada enlaza a su ficha;
+  al pie, método, fuentes, licencias y referencias de diseño.
 - `datos/` — dataset descargable (JSON + CSV) con su cita y licencias.
 
 No editar nada a mano: `make web` regenera el sitio y se perderían los cambios.

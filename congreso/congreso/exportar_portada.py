@@ -115,6 +115,15 @@ contra los totales oficiales. Se listan de la más reciente a la más antigua.</
 <p class="nota">La búsqueda necesita JavaScript. El filtro compara recuentos: no dice
 si la iniciativa quedó aprobada, porque algunas mayorías son cualificadas.</p>
 <section class="descarga">
+<h2>Ensayos de datos</h2>
+<ul>
+<li><a href="historias/geografia-del-acuerdo.html">La geografía del acuerdo</a> —
+quién coincide con quién en la {legislatura}, votación a votación</li>
+<li><a href="historias/regularizacion.html">El expediente de la regularización</a> —
+la traza de un proceso parlamentario, con cada voto enlazado</li>
+</ul>
+</section>
+<section class="descarga">
 <h2>Descarga los datos</h2>
 <p>Toda la legislatura ({n} votaciones) con su cita:</p>
 <ul>

@@ -36,3 +36,32 @@
 - **Decisión de alcance:** el impacto de medios/redes sociales sobre el proceso no
   se mide en este lote: sin fuente licenciada no se publica (regla de
   trazabilidad). Se declara como línea futura de la apuesta.
+
+## 07/12/2026 · Construcción (B.1, B.2, C.1, D.1) y una lección de relato
+
+- **Hecho:** `analisis.py` (A.1) alimentando dos historias generadas por
+  `exportar_historias.py` dentro de `make web`; portada con la sección «Ensayos
+  de datos»; 57/57 tests sin red; `make validar` verde; determinismo verificado
+  con doble regeneración (índice, dataset, fichas e historias byte a byte
+  idénticos).
+- **Trazabilidad de la ILP:** el BOCG de la XIV (BOCG-14-B-330-1, 21/02/2023)
+  documenta la presentación de la ILP — «iniciativa legislativa popular, autor:
+  Augustin Marie Ndour Ndong y otros», que «superó el número mínimo de firmas
+  exigido». Encontrado por búsqueda y citado con URL; «Regularización Ya» y las
+  cifras de firmas de campaña NO se publican porque no están en la fuente.
+- **Lección del día (casi 4x4):** al redactar la historia escribí «el PP coincide
+  menos con Vox (62,5 %) que el PSOE con Junts (62,2 %)» — la comparación estaba
+  AL REVÉS (62,5 > 62,2). Lo pilló el propio código: los relatos de la historia
+  están **condicionados a que los datos los confirmen** (si Bildu–ERC es la
+  pareja máxima, si la brecha es tal…). **Regla: en un ensayo de datos, la frase
+  redactada se genera SOLO si la condición numérica se cumple; si no, cae a un
+  texto genérico. La prosa se valida contra los datos, no al revés.**
+- **Diseño:** estilo Pudding aplicado con los medios de la casa: pasos numerados,
+  tipografía fluida con `clamp`, cifras grandes con `font-variant-numeric`,
+  figuras con pie de fuente y n, revelado suave con IntersectionObserver (sin JS
+  se lee entero), sin frameworks. Colores: valor (escala de azules) y sentidos del
+  voto; identidad de grupo SOLO en etiquetas (ADR-0007 respetada).
+- **Referencias de diseño** (petición del humano): al pie de cada historia, con
+  enlaces: The Pudding (y su pieza WNBA/Fox News como referencia concreta), NYT,
+  Reuters Graphics, Bloomberg, The Economist, WSJ, Washington Post, ProPublica,
+  SCMP, Divergente y en castellano Civio, Maldito Dato y elDiario.es (Datos).

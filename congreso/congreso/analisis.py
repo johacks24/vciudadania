@@ -69,12 +69,18 @@ def resumen(bd: Path, legislatura: str) -> dict:
         " FROM votaciones WHERE legislatura = ?",
         (legislatura,),
     ).fetchone()
+    votos = con.execute(
+        "SELECT COUNT(*) AS n FROM votos v JOIN votaciones t ON t.id = v.votacion_id"
+        " WHERE t.legislatura = ?",
+        (legislatura,),
+    ).fetchone()["n"]
     votos_grupo_vacio = con.execute(
         "SELECT COUNT(*) AS n FROM resumen_grupos WHERE grupo = ''"
     ).fetchone()["n"]
     con.close()
     return {
         "votaciones": fila["total"],
+        "votos": votos,
         "nominales": fila["nominales"],
         "no_nominales": fila["no_nominales"],
         "mas_si": fila["mas_si"],
@@ -134,6 +140,35 @@ def acuerdos(bd: Path, legislatura: str) -> list[dict]:
     ]
 
 
+def voto_individual(bd: Path, votacion_id: str, grupo: str, voto: str) -> list[str]:
+    """Diputadas/os de `grupo` que votaron `voto` en una votación nominal."""
+    con = _conectar(bd)
+    filas = con.execute(
+        "SELECT diputado FROM votos WHERE votacion_id = ? AND grupo = ? AND voto = ?"
+        " ORDER BY diputado",
+        (votacion_id, grupo, voto),
+    ).fetchall()
+    con.close()
+    return [f["diputado"] for f in filas]
+
+
+def extremos_fecha(bd: Path, legislatura: str) -> tuple[str, str]:
+    """(primera, última) fecha de votación de la legislatura, en formato de la fuente."""
+    con = _conectar(bd)
+    filas = con.execute(
+        "SELECT fecha FROM votaciones WHERE legislatura = ?", (legislatura,)
+    ).fetchall()
+    con.close()
+
+    def _orden(f: str) -> int:
+        d, m, a = f.split("/")
+        return int(f"{a}{int(m):02d}{int(d):02d}")
+
+    return min(filas, key=lambda f: _orden(f["fecha"]))["fecha"], max(
+        filas, key=lambda f: _orden(f["fecha"])
+    )["fecha"]
+
+
 def acuerdos_por_tema(
     bd: Path, legislatura: str
 ) -> dict[str, list[dict]]:
@@ -171,6 +206,7 @@ def acuerdos_por_tema(
             if c[1] >= 30
         ]
         for tema, pares in conteo.items()
+        if any(c[1] >= 30 for c in pares.values())
     }
 
 

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El expediente de la regularización — vCiudadania</title>
+<meta name="description" content="El expediente de la regularización. Cinco votaciones, nueve grupos y una proposición popular que nunca llegó a votarse en el Pleno. La traza completa del proceso de regularización en la XV legislatura, con cada voto enlazado a su fuente oficial.">
+<style>
+:root{color-scheme:light;
+  --tinta:#111; --sec:#555; --linea:#e5e7eb; --fondo-suave:#f8fafc;
+  --acento:#2563eb;
+  --si:#16a34a; --no:#dc2626; --abst:#9ca3af; --novota:#d1d5db;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--tinta);background:#fff;-webkit-text-size-adjust:100%}
+.hoja{max-width:720px;margin:0 auto;padding:0 20px}
+.salto{position:absolute;left:-9999px}
+.salto:focus{left:20px;top:20px;background:#fff;padding:8px 12px;z-index:9}
+.cabecera{padding:52px 0 6px}
+.kicker{font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acento);margin:0 0 16px;font-weight:700}
+.kicker a{color:inherit;text-decoration:none}
+h1{font-size:clamp(37px,9vw,62px);line-height:1.06;margin:0 0 18px;
+  font-weight:800;letter-spacing:-.02em}
+.entrada{font-size:clamp(19px,4.6vw,23px);line-height:1.5;color:#333;
+  margin:0 0 18px;max-width:32em}
+.meta{font-size:14px;color:var(--sec);margin:0}
+.meta b{color:var(--tinta);font-weight:600}
+.paso{border-top:1px solid var(--linea);padding:30px 0 6px;margin:0}
+.num-paso{font-size:13px;font-weight:700;letter-spacing:.14em;
+  color:var(--acento);margin:0 0 8px}
+.paso h2{font-size:clamp(24px,6vw,33px);line-height:1.15;margin:0 0 14px;
+  font-weight:750;letter-spacing:-.01em}
+.paso p{margin:0 0 16px}
+.cifra{font-size:clamp(34px,8vw,50px);font-weight:800;line-height:1.05;
+  margin:6px 0 10px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cifra small{font-size:.42em;font-weight:600;color:var(--sec);letter-spacing:0}
+a{color:var(--acento)}
+blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid var(--acento);
+  background:var(--fondo-suave);color:#333;font-size:16.5px;line-height:1.6}
+blockquote .quien{display:block;font-size:13px;color:var(--sec);margin-top:8px}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.enlaces a{display:inline-block;padding:8px 14px;border:1px solid var(--linea);
+  border-radius:999px;font-size:14px;text-decoration:none;color:var(--tinta)}
+.enlaces a:hover,.enlaces a:focus{border-color:var(--acento)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--linea);
+  border-radius:8px;padding:5px 10px;font-size:13.5px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:3px;flex:none}
+.chip b{font-weight:600}
+.i-si{background:var(--si)} .i-no{background:var(--no)}
+.i-abst{background:var(--abst)} .i-nada{background:#fff;border:1px solid var(--linea)}
+figure{margin:20px 0 24px;padding:0}
+.figura svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--sec);line-height:1.55;margin-top:10px;
+  border-top:1px solid var(--linea);padding-top:10px}
+.p-si{fill:var(--si)} .p-no{fill:var(--no)} .p-e{fill:var(--novota)}
+footer{border-top:1px solid var(--linea);margin-top:44px;padding:26px 0 60px;
+  font-size:14px;color:var(--sec)}
+footer h2{font-size:16px;color:var(--tinta);margin:24px 0 8px}
+footer p{margin:0 0 10px;line-height:1.6}
+footer ul{margin:0 0 14px;padding-left:20px}
+footer li{margin:5px 0;line-height:1.5}
+footer a{color:var(--acento)}
+/* revelado: mejora progresiva — sin JS, todo visible */
+.js .paso .figura{opacity:0;transform:translateY(14px);
+  transition:opacity .55s ease,transform .55s ease}
+.js .paso.revelado .figura{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .js .paso .figura{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="hoja">
+<header class="cabecera">
+<p class="kicker"><a href="../index.html">vCiudadania</a> · Ensayo de datos</p>
+<h1>El expediente de la regularización</h1>
+<p class="entrada">Cinco votaciones, nueve grupos y una proposición popular que nunca llegó a votarse en el Pleno. La traza completa del proceso de regularización en la XV legislatura, con cada voto enlazado a su fuente oficial.</p>
+<p class="meta"><b>5 votaciones</b> · 9/4/2024 → 16/9/2025 · la XV completa: 19/9/2023 → 30/9/2026 · datos: <a href="https://www.congreso.es/es/opendata">Congreso de los Diputados (datos abiertos)</a>, validados</p>
+</header>
+<main id="contenido">
+<section class="paso" id="paso-00"><p>Una <b>iniciativa legislativa popular</b> — presentada por Augustin Marie Ndour Ndong y otras personas, con firmas de electoras y electores que superaron el mínimo exigido — llegó de la XIV legislatura pidiendo una regularización extraordinaria para personas extranjeras en España. Su paso por el Pleno de la XV dejó <b>cinco votaciones</b>: de un 310–33 a un 169–177. Esta es su traza, votación a votación. Fuente de la ILP: <a href="https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-330-1.PDF">Congreso de los Diputados, Boletín Oficial de las Cortes Generales, BOCG-14-B-330-1 (21/02/2023)</a>.</p></section>
+<section class="paso" id="paso-01">
+<p class="num-paso">01</p>
+<h2>Admitida a trámite — con el PP a favor</h2>
+<p class="cifra">310–33<small> · 9 de abril de 2024</small></p><p><b>Admitir a trámite no es aprobar</b>: la toma en consideración solo decide si la propuesta empieza a tramitarse. Lo hizo con 310 Sí y 33 No — el rechazo fue solo de Vox. El PP votó Sí. La proposición pasó a comisión.</p><blockquote>Proposición de Ley para una regularización extraordinaria para personas extranjeras en España (corresponde al número de expediente 120/000026/0000 de la XIV Legislatura).<span class="quien">Texto oficial del expediente · sesión 34, votación nº 1</span></blockquote><div class="chips"><span class="chip"><i class="i-si"></i>PSOE · <b>Sí</b></span><span class="chip"><i class="i-si"></i>PP · <b>Sí</b></span><span class="chip"><i class="i-si"></i>Sumar · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Vox · <b>No</b></span><span class="chip"><i class="i-si"></i>Junts · <b>Sí</b></span><span class="chip"><i class="i-si"></i>ERC · <b>Sí</b></span><span class="chip"><i class="i-si"></i>EH Bildu · <b>Sí</b></span><span class="chip"><i class="i-si"></i>PNV · <b>Sí</b></span><span class="chip"><i class="i-si"></i>Mixto · <b>Sí</b></span></div><div class="enlaces"><a href="../votacion/Leg34-001.html">Ver la ficha con el voto de cada diputado</a><a href="https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion034/20240409/Votacion001/VOT_20240409210631.json">Registro oficial (congreso.es)</a></div>
+
+</section>
+<section class="paso" id="paso-02">
+<p class="num-paso">02</p>
+<h2>La alternativa de Vox, solo para ella</h2>
+<p class="cifra">33–315<small> · 13 de junio de 2024</small></p><p>Dos meses después, Vox presentó una <b>enmienda a la totalidad</b>: un texto alternativo que sustituiría la proposición entera. Cayó con 33 Sí — solo su autor — y 315 No, incluidos el PP y todo el bloque del PSOE.</p><blockquote>Votación de la enmienda a la totalidad de texto alternativo a la Proposición de Ley para una regularización extraordinaria para personas extranjeras en España, presentada por el Grupo Parlamentario VOX.<span class="quien">Texto oficial del expediente · sesión 46, votación nº 21</span></blockquote><div class="chips"><span class="chip"><i class="i-no"></i>PSOE · <b>No</b></span><span class="chip"><i class="i-no"></i>PP · <b>No</b></span><span class="chip"><i class="i-no"></i>Sumar · <b>No</b></span><span class="chip"><i class="i-si"></i>Vox · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Junts · <b>No</b></span><span class="chip"><i class="i-no"></i>ERC · <b>No</b></span><span class="chip"><i class="i-no"></i>EH Bildu · <b>No</b></span><span class="chip"><i class="i-no"></i>PNV · <b>No</b></span><span class="chip"><i class="i-no"></i>Mixto · <b>No</b></span></div><div class="enlaces"><a href="../votacion/Leg46-021.html">Ver la ficha con el voto de cada diputado</a><a href="https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion046/20240613/Votacion021/VOT_20240613125233.json">Registro oficial (congreso.es)</a></div>
+
+</section>
+<section class="paso" id="paso-03">
+<p class="num-paso">03</p>
+<h2>Vox interpela; el PP se abstiene</h2>
+<p class="cifra">33–176<small> · 137 abst. · 12 de diciembre de 2024</small></p><p>En diciembre, Vox interpeló al Gobierno por su política de regularización — su texto habla de «la regularización de 900.000 inmigrantes» — y llevó la moción al Pleno. Solo Vox la apoyó; el PSOE y sus socios votaron No. El PP, que en abril había votado a favor de tramitar la proposición, se abstuvo en bloque.</p><blockquote>Moción consecuencia de interpelación urgente del Grupo Parlamentario VOX, sobre la política que va a desarrollar el Gobierno para afrontar la regularización de 900.000 inmigrantes.<span class="quien">Texto oficial del expediente · sesión 85, votación nº 6</span></blockquote><div class="chips"><span class="chip"><i class="i-no"></i>PSOE · <b>No</b></span><span class="chip"><i class="i-abst"></i>PP · <b>Abst.</b></span><span class="chip"><i class="i-no"></i>Sumar · <b>No</b></span><span class="chip"><i class="i-si"></i>Vox · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Junts · <b>No</b></span><span class="chip"><i class="i-no"></i>ERC · <b>No</b></span><span class="chip"><i class="i-no"></i>EH Bildu · <b>No</b></span><span class="chip"><i class="i-no"></i>PNV · <b>No</b></span><span class="chip"><i class="i-no"></i>Mixto · <b>No</b></span></div><div class="enlaces"><a href="../votacion/Leg85-006.html">Ver la ficha con el voto de cada diputado</a><a href="https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion085/20241212/Votacion006/VOT_20241212130547.json">Registro oficial (congreso.es)</a></div>
+
+</section>
+<section class="paso" id="paso-04">
+<p class="num-paso">04</p>
+<h2>La proposición no de ley de Belarra Urteaga</h2>
+<p class="cifra">46–183<small> · 119 abst. · 26 de febrero de 2025</small></p><p>En febrero de 2025, la proposición no de ley de la diputada del Grupo Mixto Belarra Urteaga pidió la regularización y se votó en los términos de la enmienda conjunta de Mixto, EH Bildu, ERC y Sumar: 46 a favor, 183 en contra y 119 abstenciones. El PSOE se abstuvo. Junts y el PNV votaron No. Una diputada del PP, Macarena Lorente Anaya, rompió la disciplina del grupo y votó Sí.</p><blockquote>Proposición no de Ley del Grupo Parlamentario Mixto (Sra. Belarra Urteaga), relativa a la regularización de personas migrantes.
+
+Se vota en los términos de la enmienda presentada por los Grupos Parlamentarios Mixto (Sra. Belarra Urteaga y Sr. Rego Candamil), Euskal Herria Bildu, Republicano y Plurinacional SUMAR.<span class="quien">Texto oficial del expediente · sesión 95, votación nº 7</span></blockquote><div class="chips"><span class="chip"><i class="i-abst"></i>PSOE · <b>Abst.</b></span><span class="chip"><i class="i-no"></i>PP · <b>No</b></span><span class="chip"><i class="i-si"></i>Sumar · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Vox · <b>No</b></span><span class="chip"><i class="i-no"></i>Junts · <b>No</b></span><span class="chip"><i class="i-si"></i>ERC · <b>Sí</b></span><span class="chip"><i class="i-si"></i>EH Bildu · <b>Sí</b></span><span class="chip"><i class="i-no"></i>PNV · <b>No</b></span><span class="chip"><i class="i-si"></i>Mixto · <b>Sí</b></span></div><div class="enlaces"><a href="../votacion/Leg95-007.html">Ver la ficha con el voto de cada diputado</a><a href="https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion095/20250226/Votacion007/VOT_20250226151629.json">Registro oficial (congreso.es)</a></div>
+
+</section>
+<section class="paso" id="paso-05">
+<p class="num-paso">05</p>
+<h2>El final, a 8 votos</h2>
+<p class="cifra">169–177<small> · 1 abst. · 16 de septiembre de 2025</small></p><p>En septiembre de 2025, Vox propuso lo contrario que la ILP: <b>restringir</b> la regularización por arraigo. El PP votó Sí con Vox (136 y 33 diputadas/os). El bloque del PSOE lo frenó: 8 votos de diferencia.</p><blockquote>Proposición de Ley del Grupo Parlamentario VOX, Orgánica de modificación de la Ley Orgánica 4/2000, de 11 de enero, sobre derechos y libertades de los extranjeros en España y su integración social, para restringir la regularización de inmigrantes ilegales a través del arraigo.<span class="quien">Texto oficial del expediente · sesión 131, votación nº 1</span></blockquote><div class="chips"><span class="chip"><i class="i-no"></i>PSOE · <b>No</b></span><span class="chip"><i class="i-si"></i>PP · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Sumar · <b>No</b></span><span class="chip"><i class="i-si"></i>Vox · <b>Sí</b></span><span class="chip"><i class="i-no"></i>Junts · <b>No</b></span><span class="chip"><i class="i-no"></i>ERC · <b>No</b></span><span class="chip"><i class="i-no"></i>EH Bildu · <b>No</b></span><span class="chip"><i class="i-no"></i>PNV · <b>No</b></span><span class="chip"><i class="i-no"></i>Mixto · <b>No</b></span></div><div class="enlaces"><a href="../votacion/Leg131-001.html">Ver la ficha con el voto de cada diputado</a><a href="https://www.congreso.es/webpublica/opendata/votaciones/Leg15/Sesion131/20250916/Votacion001/VOT_20250916211204.json">Registro oficial (congreso.es)</a></div>
+
+</section>
+<section class="paso" id="paso-06">
+<p class="num-paso">06</p>
+<h2>La foto completa</h2>
+<p>Toda la traza en una imagen: cada fila es un grupo, cada columna una votación. Mira la fila del PP: <b>Sí, No, abstención, No, Sí</b>. La del PSOE: Sí, No, No, abstención, No. Y la fila que falta: la del texto definitivo de la proposición popular, que nunca llegó al Pleno.</p>
+<figure class="figura"><svg viewBox="0 0 544 354" role="img" aria-label="Postura de cada grupo en cada votación de la traza"><text x="108" y="30" font-size="13" fill="#555" text-anchor="middle">abr 24</text><text x="204" y="30" font-size="13" fill="#555" text-anchor="middle">jun 24</text><text x="300" y="30" font-size="13" fill="#555" text-anchor="middle">dic 24</text><text x="396" y="30" font-size="13" fill="#555" text-anchor="middle">feb 25</text><text x="492" y="30" font-size="13" fill="#555" text-anchor="middle">sep 25</text><text x="54" y="68" font-size="14" fill="#111" text-anchor="end">PSOE</text><rect x="62" y="46" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="67" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="46" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="67" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="46" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="67" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="46" width="92" height="30" rx="6" fill="var(--abst)"/><text x="396" y="67" font-size="12" font-weight="600" text-anchor="middle" fill="#111">Abst.</text><rect x="446" y="46" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="67" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="102" font-size="14" fill="#111" text-anchor="end">PP</text><rect x="62" y="80" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="80" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="80" width="92" height="30" rx="6" fill="var(--abst)"/><text x="300" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="#111">Abst.</text><rect x="350" y="80" width="92" height="30" rx="6" fill="var(--no)"/><text x="396" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="446" y="80" width="92" height="30" rx="6" fill="var(--si)"/><text x="492" y="101" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><text x="54" y="136" font-size="14" fill="#111" text-anchor="end">Sumar</text><rect x="62" y="114" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="135" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="114" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="135" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="114" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="135" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="114" width="92" height="30" rx="6" fill="var(--si)"/><text x="396" y="135" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="446" y="114" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="135" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="170" font-size="14" fill="#111" text-anchor="end">Vox</text><rect x="62" y="148" width="92" height="30" rx="6" fill="var(--no)"/><text x="108" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="158" y="148" width="92" height="30" rx="6" fill="var(--si)"/><text x="204" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="254" y="148" width="92" height="30" rx="6" fill="var(--si)"/><text x="300" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="350" y="148" width="92" height="30" rx="6" fill="var(--no)"/><text x="396" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="446" y="148" width="92" height="30" rx="6" fill="var(--si)"/><text x="492" y="169" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><text x="54" y="204" font-size="14" fill="#111" text-anchor="end">Junts</text><rect x="62" y="182" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="203" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="182" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="203" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="182" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="203" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="182" width="92" height="30" rx="6" fill="var(--no)"/><text x="396" y="203" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="446" y="182" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="203" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="238" font-size="14" fill="#111" text-anchor="end">ERC</text><rect x="62" y="216" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="237" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="216" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="237" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="216" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="237" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="216" width="92" height="30" rx="6" fill="var(--si)"/><text x="396" y="237" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="446" y="216" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="237" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="272" font-size="14" fill="#111" text-anchor="end">EH Bildu</text><rect x="62" y="250" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="271" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="250" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="271" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="250" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="271" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="250" width="92" height="30" rx="6" fill="var(--si)"/><text x="396" y="271" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="446" y="250" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="271" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="306" font-size="14" fill="#111" text-anchor="end">PNV</text><rect x="62" y="284" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="305" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="284" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="305" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="284" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="305" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="284" width="92" height="30" rx="6" fill="var(--no)"/><text x="396" y="305" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="446" y="284" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="305" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><text x="54" y="340" font-size="14" fill="#111" text-anchor="end">Mixto</text><rect x="62" y="318" width="92" height="30" rx="6" fill="var(--si)"/><text x="108" y="339" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="158" y="318" width="92" height="30" rx="6" fill="var(--no)"/><text x="204" y="339" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="254" y="318" width="92" height="30" rx="6" fill="var(--no)"/><text x="300" y="339" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text><rect x="350" y="318" width="92" height="30" rx="6" fill="var(--si)"/><text x="396" y="339" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">Sí</text><rect x="446" y="318" width="92" height="30" rx="6" fill="var(--no)"/><text x="492" y="339" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">No</text></svg><figcaption>Postura de cada grupo (mayoría de sus votos expresados) en las cinco votaciones de la traza. El Grupo Mixto reúne a varias formaciones y su postura es la mayoría de sus votos. Fuente: datos abiertos del Congreso, validados.</figcaption></figure>
+</section>
+<section class="paso" id="paso-07">
+<p class="num-paso">07</p>
+<h2>El expediente se queda en comisión</h2>
+<p>¿Y la proposición admitida a trámite con 310 Sí? En el registro de votaciones del Pleno no aparece ningún dictamen final: su texto <b>nunca llegó a votarse</b>. El último Pleno con votaciones de la legislatura es del 30 de septiembre de 2026; el expediente se quedó en comisión.</p><p>Qué muestra esta traza: cinco votaciones y las posturas de cada grupo, una a una. Qué no muestra: el trabajo en comisión (que no siempre deja votación pública en el Pleno), el debate de tribuna del Diario de Sesiones ni el efecto de la cobertura de medios y redes sobre el proceso. Esa última pregunta — qué impacto tiene que un proceso parlamentario salga en medios y redes — es el siguiente paso de esta apuesta.</p>
+
+</section>
+
+</main>
+<footer>
+
+<h2>Método</h2>
+<p>Cada número sale de la base de datos de vCiudadania — recuentos nominales
+validados contra los totales oficiales, votación a votación. La «postura» de un
+grupo es la mayoría de sus votos expresados (Sí/No/Abstención); los empates
+internos dejan al grupo sin postura y fuera del denominador. Las votaciones sin
+voto individual publicado quedan fuera del análisis por grupos. Las diputadas/os
+con grupo vacío en el registro oficial quedan fuera de la agregación por grupo.
+Cómo se hace y sus límites:
+<a href="https://github.com/johacks24/vciudadania/blob/main/docs/metodo/metodo.md">docs/metodo/metodo.md</a>.</p>
+<h2>Fuentes</h2>
+<ul>
+<li><a href="https://www.congreso.es/es/opendata">Datos abiertos del Congreso de los
+Diputados</a> — la fuente primaria: cada votación citada enlaza su registro
+oficial.</li>
+<li>Iniciativa legislativa popular (expediente 120/000026, XIV): <a href="https://www.congreso.es/public_oficiales/L14/CONG/BOCG/B/BOCG-14-B-330-1.PDF">Congreso de los Diputados, Boletín Oficial de las Cortes Generales, BOCG-14-B-330-1 (21/02/2023)</a>.</li><li>Las cinco votaciones enlazan su registro oficial en cada paso; sus fichas con el voto nominal, en vCiudadania.</li>
+
+</ul>
+
+<h2>Referencias de diseño</h2>
+<p>Este ensayo nace de una tradición: la de los medios que cuentan historias con
+datos y cuidan el diseño tanto como el texto. Referencias consultadas — y
+recomendadas:</p>
+<ul>
+<li><a href="https://pudding.cool/">The Pudding</a> — el formato del ensayo visual;
+en concreto su pieza sobre la cobertura de la WNBA en Fox News (nov. de 2026) como
+referencia de narrativa por pasos.</li>
+<li><a href="https://www.nytimes.com/section/upshot">The New York Times (The Upshot y
+Graphics)</a> — gráficos interactivos con rigurosidad.</li>
+<li><a href="https://www.reuters.com/graphics/">Reuters Graphics</a>.</li>
+<li><a href="https://www.bloomberg.com/graphics/">Bloomberg Graphics</a> y
+<a href="https://www.economist.com/graphic-detail">The Economist (Graphic Detail)</a>.</li>
+<li><a href="https://www.wsj.com/news/types/graphics">The Wall Street Journal</a> y
+<a href="https://www.washingtonpost.com/graphics/">The Washington Post</a>.</li>
+<li><a href="https://www.propublica.org/">ProPublica</a>.</li>
+<li><a href="https://multimedia.scmp.com/infographic/">South China Morning Post</a>.</li>
+<li><a href="https://divergente.pt/">Divergente</a> (Portugal) — ensayo visual en
+portugués premiado por la Online News Association.</li>
+<li>En castellano: <a href="https://civio.es/">Civio</a>,
+<a href="https://maldita.es/malditodato">Maldito Dato (Maldita.es)</a> y
+<a href="https://www.eldiario.es/datos/">elDiario.es (Datos)</a>.</li>
+</ul>
+
+<h2>Licencias y cita</h2>
+<p>Contenidos y datos elaborados: vCiudadania (vciudadania), a partir de los datos abiertos del Congreso de los Diputados · CC BY-SA 4.0. El análisis y el
+diseño son de vCiudadania; los datos, del Congreso de los Diputados.</p>
+<p><b>Neutralidad:</b> aquí se describen votaciones y posturas; no se valora ni se
+recomienda votar a nadie. La valoración es tuya.</p>
+
+</footer>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('revelado'); obs.unobserve(e.target); }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:.1});
+  document.querySelectorAll('.paso').forEach(function(p){ obs.observe(p); });
+})();
+</script>
+</body>
+</html>

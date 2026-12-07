@@ -26,28 +26,53 @@ Marca `[x]` al completar. El agente trabaja de arriba abajo con `/siguiente`.
 
 ## Scope B — Sistema visual e historia 1 (el análisis general)
 
-- [ ] B.1 Sistema visual de las historias: plantilla común generada (tipografía
+- [x] B.1 Sistema visual de las historias: plantilla común generada (tipografía
       fluida system-ui, narrativa por pasos, gráficos SVG en línea generados desde
       los datos, pie con fuente y n, resaltado mínimo con IntersectionObserver),
       sin frameworks, 375 px primero, sin colores de grupo (ADR-0007)
-- [ ] B.2 Historia 1 «La geografía del acuerdo» (título de trabajo): qué es lo más
+      — *hecha el 07/12: CSS compartido con fluid type (`clamp`), pasos numerados
+      con revelado suave (mejora progresiva: sin JavaScript se lee entero), SVG
+      generados (puntos, barras, matriz de calor, retícula de posturas), pie
+      común con método, fuentes, referencias de diseño y neutralidad*
+- [x] B.2 Historia 1 «La geografía del acuerdo» (título de trabajo): qué es lo más
       común en la XV, quién coincide con quién, en qué temas sí y en cuáles no,
       los extremos de consenso y división — cada votación citada enlaza a su ficha
+      — *hecha el 07/12: `web/historias/geografia-del-acuerdo.html` (789 KB, la
+      mayoría es el paño de 2.175 puntos con título interactivo por votación);
+      6 pasos: bloque (cohesión), el no cotidiano, matriz 36 pares, parejas
+      inesperadas (Bildu–ERC 84,7 % por delante de la coalición), PP–PSOE por
+      tema, extremos; el relato redactado SOLO aparece si los datos lo confirman
+      (condicionales sobre los números)*
 
 ## Scope C — Historia 2 (la regularización)
 
-- [ ] C.1 Historia 2 «El expediente de la regularización» (título de trabajo): la
+- [x] C.1 Historia 2 «El expediente de la regularización» (título de trabajo): la
       ILP heredada de la XIV (310–33 en su toma en consideración), la cadena de
       votaciones hasta el rechazo por 8 votos (169–177), la evolución documentada
       de la postura de cada grupo (PP, PSOE, Sumar, socios, Vox) y el final en
       comisión — todo desde el corpus oficial, cada votación a su ficha
+      — *hecha el 07/12: `web/historias/regularizacion.html`; los 5 pasos citan
+      el texto oficial del expediente en bloque y enlazan ficha + registro
+      oficial; la ILP se documenta con el BOCG de la XIV (verificado por búsqueda,
+      citado con URL); el arco del PP (Sí → No → Abst. → No → Sí) y la retícula
+      grupos × votaciones lo muestran de un vistazo; el margen del final (8
+      votos) se calcula, no se escribe; la diputada del PP que rompió disciplina
+      (Lorente Anaya) sale del voto nominal, con nombre en prosa*
 
 ## Scope D — Producción y cierre
 
-- [ ] D.1 Tests sin red: análisis con fixture real (acuerdos, cohesión, traza de
+- [x] D.1 Tests sin red: análisis con fixture real (acuerdos, cohesión, traza de
       regularización), HTML de las historias con elementos completos (lección 4x4
       nº 6), determinismo (regenerar no altera artefactos existentes) y
       `make validar` re-verificado
+      — *hecha el 07/12: `test_analisis.py` (mini-XV sintética por el pipeline
+      real: posturas, empates internos, acuerdos con denominadores por par,
+      cohesión, extremos, traza de 5, voto individual) y `test_historias.py`
+      (elementos completos, determinismo, el relato de la XV solo si los datos
+      lo confirman, la historia 2 falla alto si la traza deja de ser 5);
+      **57/57** sin red; `make validar` re-verificado (2.175: 2.173 nominales ==
+      totales, 0 descuadres, 0 duplicadas); doble regeneración `make web` con
+      índice, dataset, fichas e historias byte a byte idénticos (`shasum -c`)*
 - [ ] D.2 Enlace desde la portada a las historias, `web/README.md` actualizado,
       referencias de diseño al pie (medios consultados), despliegue Pages
       verificado con peticiones reales (run nuevo si falla, nunca re-run:
