@@ -76,4 +76,12 @@ Marca `[x]` al completar. El agente trabaja de arriba abajo con `/siguiente`.
 - [ ] D.2 Enlace desde la portada a las historias, `web/README.md` actualizado,
       referencias de diseño al pie (medios consultados), despliegue Pages
       verificado con peticiones reales (run nuevo si falla, nunca re-run:
-      lección 4x4 nº 8)
+      lección 4x4 nº 8) y apuesta a producción en `docs/apuestas.md`
+      — *en curso el 07/12: sección «Ensayos de datos» en la portada, README y
+      referencias al pie HECHOS y commiteados; queda **publicar**: `git push`
+      (el entorno del agente bloquea el push por política) y verificar el run de
+      Pages con peticiones reales a
+      `historias/geografia-del-acuerdo.html` y `historias/regularizacion.html`
+      (HTTP 200 y byte a byte idénticas al commit, como en el lote 01); si el
+      run falla en deploy-pages: run nuevo (workflow_dispatch o push que toque
+      web/**), nunca re-run del mismo*
