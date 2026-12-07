@@ -6,7 +6,10 @@ de los Diputados (España). Cívico, independiente, sin recomendación de voto.
 
 ## Idioma y estilo
 
-- Todo en **castellano**. No hay i18n (decisión registrada en docs/decisiones).
+- Razona internamente en inglés, también durante la fase de thinking.
+- Responde SIEMPRE al usuario en castellano.
+- Los entregables (código, documentación, commits, nombres de ficheros)  en castellano, con términos técnicos en inglés entre paréntesis cuando el castellano no tiene una buena traducción.
+- La interfaz de la aplicación en **castellano**. No hay i18n (decisión registrada en docs/decisiones). No fuerces la traducción. Evita los anglicismos, pero son preferibles los anglicismos a malas traducciones literales.
 - Explicaciones: primero qué es, luego para qué sirve aquí, luego el comando exacto.
 - **Sin calcos forzados:** concepto explícito en castellano, o término en inglés entre
   paréntesis. Prohibidos: «colina», «conejos», «piteado». Estados de tarea:
